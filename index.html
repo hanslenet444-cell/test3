@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>MyTube</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#f9f9f9;--text:#000;--card:#fff;--red:#ff0000;
+}
+.dark{
+  --bg:#181818;--text:#fff;--card:#282828;
+}
+body{
+  margin:0;font-family:Arial;background:var(--bg);color:var(--text);
+}
+
+/* HEADER */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--red);color:#fff;padding:10px;
+}
+input{padding:6px}
+
+/* LAYOUT */
+.container{display:flex}
+
+/* SIDEBAR */
+.sidebar{
+  width:200px;background:var(--card);min-height:100vh;padding:10px
+}
+.sidebar a{
+  display:block;color:var(--text);padding:10px;text-decoration:none
+}
+
+/* VIDEOS */
+.video-list{
+  display:flex;flex-wrap:wrap;gap:15px;padding:15px
+}
+.card{
+  background:var(--card);width:280px;cursor:pointer
+}
+.card img,.card iframe{width:100%;height:160px}
+
+/* PLAYER */
+#playerPage{display:none;padding:15px}
+#player video,#player iframe{width:100%;max-width:700px;height:400px}
+
+/* COMMENTS */
+.comment-box input{width:80%}
+
+/* MOBILE */
+@media(max-width:700px){
+.sidebar{display:none}
+.video-list{justify-content:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>MyTube</h2>
+<input type="text" id="search" placeholder="Rechercher..." onkeyup="searchVideo()">
+<button onclick="toggleDark()">🌙</button>
+</header>
+
+<div class="container">
+
+<nav class="sidebar">
+<a>🏠 Accueil</a>
+<a>🔥 Tendances</a>
+<a>📁 Bibliothèque</a>
+</nav>
+
+<main>
+
+<!-- LISTE VIDEOS -->
+<div class="video-list" id="videos">
+
+<div class="card" onclick="openLocal('video/video2.mp4','test 1')">
+<img src="image/bacground.jpeg"></img>
+<h4>Vidéo locale</h4>
+</div>
+
+<div class="card" onclick="openYT('https://www.youtube.com/embed/dQw4w9WgXcQ','Vidéo YouTube')">
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+<h4>YouTube vidéo</h4>
+</div>
+
+</div>
+
+<!-- PAGE LECTURE -->
+<div id="playerPage">
+<button onclick="retour()">🏠 Accueil</button>
+<div id="player"></div>
+<p id="desc"></p>
+
+<button onclick="like()">👍 Like <span id="likes">0</span></button>
+
+<h4>Commentaires</h4>
+<div class="comment-box">
+<input id="commentInput" placeholder="Votre commentaire">
+<button onclick="addComment()">Envoyer</button>
+</div>
+<ul id="comments"></ul>
+</div>
+
+</main>
+</div>
+
+<script>
+let likeCount=0;
+
+function toggleDark(){
+ document.body.classList.toggle("dark")
+}
+
+function openLocal(src,desc){
+ videos.style.display="none";
+ playerPage.style.display="block";
+ player.innerHTML=`<video src="${src}" controls autoplay></video>`;
+ descEl(desc);
+}
+
+function openYT(src,desc){
+ videos.style.display="none";
+ playerPage.style.display="block";
+ player.innerHTML=`<iframe src="${src}" allowfullscreen></iframe>`;
+ descEl(desc);
+}
+
+function descEl(d){
+ document.getElementById("desc").innerText=d
+}
+
+function retour(){
+ videos.style.display="flex";
+ playerPage.style.display="none";
+}
+
+function like(){
+ likeCount++;
+ document.getElementById("likes").innerText=likeCount;
+}
+
+function addComment(){
+ let text=document.getElementById("commentInput").value;
+ if(text){
+ let li=document.createElement("li");
+ li.innerText=text;
+ comments.appendChild(li);
+ commentInput.value="";
+ }
+}
+
+function searchVideo(){
+ let val=search.value.toLowerCase();
+ document.querySelectorAll(".card").forEach(c=>{
+ c.style.display=c.innerText.toLowerCase().includes(val)?"block":"none";
+ });
+}
+</script>
+
+</body>
+</html>
